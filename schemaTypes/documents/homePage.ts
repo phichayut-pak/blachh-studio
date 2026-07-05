@@ -33,6 +33,26 @@ export const homePage = defineType({
           validation: (rule) => rule.required(),
         }),
         defineField({
+          name: "highlightPhrase",
+          title: "Highlighted phrase",
+          type: "localeString",
+          description: "Optional exact phrase inside the headline to highlight.",
+        }),
+        defineField({
+          name: "highlightColor",
+          title: "Highlight color",
+          type: "string",
+          description: "Optional hex color for the highlighted phrase. Defaults to the current green.",
+          initialValue: "#7C9360",
+          validation: (rule) =>
+            rule.custom((value) => {
+              if (!value) return true;
+              return /^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(value)
+                ? true
+                : "Use a hex color like #7C9360.";
+            }),
+        }),
+        defineField({
           name: "description",
           title: "Description",
           type: "localeText",

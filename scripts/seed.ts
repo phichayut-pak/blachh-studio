@@ -81,6 +81,8 @@ const homePage = {
   hero: {
     eyebrow: pick((d) => d.home.hero.eyebrow),
     title: pick((d) => d.home.hero.title),
+    highlightPhrase: pick((d) => d.home.hero.highlightPhrase),
+    highlightColor: en.home.hero.highlightColor,
     description: pick((d) => d.home.hero.description),
     rating: pick((d) => d.home.hero.rating),
     cta: pick((d) => d.home.hero.cta),
